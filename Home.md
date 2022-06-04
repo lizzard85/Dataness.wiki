@@ -143,7 +143,7 @@ Here's an example of such a file:
 </entities>
 ```
 
-For more information about the template files, have a look at the [.dane Templates Documentation](Docs/DaneTemplates.md)
+For more information about the template files, have a look at the [.dane Templates Documentation](https://github.com/lizzard85/Dataness/wiki/.dane-Templates)
 
 ### 4. Project References
 In the project you're generating code for, you need to make sure the BusinessLogic project has a reference to the DataAccess project. No other project should have a reference to the DataAccess project.
