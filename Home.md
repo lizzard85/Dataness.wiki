@@ -15,7 +15,7 @@ This guide is based on the C# implementation, with one of the included database 
 	- DMS.Dataness.Readers.Xml.dll
 	- DMS.Dataness.Templates.dll
 	- DMS.Dataness.Writers.dll
-	- DMS.Templating
+	- DMS.Templating.dll
 - Implementation (Optional depending on language and database used)
 	- DMS.Dataness.Readers.Database.MySql.dll
 	- DMS.Dataness.Readers.Database.MsSql.dll
