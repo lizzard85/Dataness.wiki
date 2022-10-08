@@ -8,7 +8,9 @@ This means that for instance the BusinessLogic service classes will be generated
    - **BaseUserService**, this class contains all the generated code for my user service.
      - **UserService**, this is the class we'll be working with in our code, it's only generated first time we run the generator, so here you can add your own code.
 
-And the same goes for most of the generated code.
+And the same goes for most of the generated code. The important thing to remember is that anything that's named Base<something> is a generated file, and these should not be altered, as any changes will be lost upon the next generation of code. In the example above with the Users table, any code you want to add, should be done in UserService, UserRepository, UserFactory, UserItem, UserItemCollection and so on.
+
+This guide will firstly go though the generated code, to give an understanding of what's being generated, and thereafter show the steps needed to make the generated code run.
 
 # DataAccess Classes
 
