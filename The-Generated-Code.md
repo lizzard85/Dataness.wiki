@@ -177,7 +177,7 @@ In the [Services](#services) section we'll go further into the use of Items.
 ### ItemCollections
 
 All methods that returns a range of records, for instance users, returns these as an ItemCollection.
-This means that you can easily add methods specifically for use on for instance a UserItemCollection as this example shows
+This means that you can easily add methods specifically for use, on for instance a UserItemCollection, as this example shows
 
 ```c#
 public class UserItemCollection : BaseUserItemCollection<UserItem, IExtendedUserReadOnly>
@@ -200,6 +200,9 @@ The above example allows me to easily filter the users in a collection, and reus
 At the top of the hierarchy, the BaseItemCollection extends List<T>, where T is the Item used in the collection.
 
 ### Factories
+
+Factories are used to convert DbModels to Items.
+The Factory has a `CreateItem` method, which is used for this. Like with the DbModels, this is mostly used internally by the Service layer.
 
 ### Services
 
