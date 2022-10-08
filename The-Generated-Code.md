@@ -329,3 +329,21 @@ public class UserValidator : BaseUserValidator
 ```
 
 This will mean our LoginKey now has a max length of 20 characters.
+
+When a validation rule fails to validate a column, the `SaveItem` method in the service throws a `ValidationException` which contains the rules that failed to validate.
+
+```c#
+try
+{
+	UserService.Instance.SaveUserItem(user);
+}
+catch (ValidationException ex)
+{
+	foreach (var error in ex.ValidationErrors)
+	{
+		Console.WriteLine($"{error.Column}: {error.ErrorMessage}");
+	}
+}
+```
+
+
