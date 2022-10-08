@@ -1,5 +1,7 @@
 # Dataness Generated Code
 
+## Intro
+
 When generating code with Dataness, all entity types are generated in three layers. BaseX, BaseEntityX and EntityX. This is done to separate the generated code from your own additions to the generated code, and to allow for common code to be reused between the different entities.
 In this guide I'll be using a simple users table to generate the code.
 
@@ -205,5 +207,11 @@ Factories are used to convert DbModels to Items.
 The Factory has a `CreateItem` method, which is used for this. Like with the DbModels, this is mostly used internally by the Service layer.
 
 ### Services
+
+The Service layer is where all interaction with the generated code starts from your own code.
+
+#### Test
+
+#### Test 2
 
 ### Validators
