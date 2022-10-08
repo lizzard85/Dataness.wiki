@@ -52,7 +52,7 @@ UserRepository.OnUserUpdated += UserRepository_OnUserUpdated;
 UserRepository.OnUserDeleted += UserRepository_OnUserDeleted;
 ```
 
-These events a listed for in our service classes, so these should only be used for implementing custom code in your services.
+The services subscribe to these events to trigger their events, so the events in the repositories should only be used for implementing custom code in your service classes.
 
 # BusinessLogic Classes
 
