@@ -93,17 +93,9 @@ generator.Generate();
 ```
 
 ### 2. Create a config file
-First off we need to create a config file for Dataness, for now it just holds the connectionstring for the database schema reader.
+First off we need to create a config file for Dataness.
 The file should be named Dataness.cfg and be placed in the same folder as the .dane template files.
-```xml
-<?xml version="1.0" encoding="utf-8" ?>
-<config xmlns="dataness.cfg" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
-	xsi:schemaLocation="Dataness.cfg http://schema.dataness.dk/Config.xsd">
-	<db connectionstring="" database="" />
-</config>
-```
-
-Fill in the connectionstring for connecting to the database, and make sure the user has access to reading the database schema tables. Also add the name of the database.
+For more details about what the config file needs to contain and what options it has, have a look [here](./Dataness.cfg).
 
 ### 3. Create a .dane template file
 Dataness runs on templates defined in .dane files.
