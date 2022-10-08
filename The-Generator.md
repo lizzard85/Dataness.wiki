@@ -57,5 +57,5 @@ generator.Generate();
 ```
 
 # Generating
-[[./dataness-console-output.png|Dataness Console Output]]
+![Dataness Console Output](dataness-console-output.png)
 # Auto update
