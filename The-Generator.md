@@ -57,5 +57,11 @@ generator.Generate();
 ```
 
 # Generating
-![Dataness Console Output](dataness-console-output.png)
+![dataness-console-output](https://user-images.githubusercontent.com/90036508/194731324-4f7f3f84-0fdc-4437-bbcb-3fb261ee728a.png)
+
+When generating your code, the console provides some information about what the generator is doing. 
+Firstly you can see what version of the generator you're running.
+After this, you can see the list of .dane files the generator has found.
+And lastly, the generator will show all the files it's generating, along with information about how each file was handled (Created, Overridden or Skipped)
+
 # Auto update
