@@ -282,3 +282,54 @@ UserService.Instance.DeleteUser(42);
 ```
 
 ### Validators
+
+Dataness automatically generates validation based on the database structure, for instance if a varchar has a max length of 45 characters, a max length validation is added to the validation rules for that entity.
+
+Furthermore you can add rules in the .dane file, or in the Validator class for the entity.
+
+To add validation rules in the .dane file, add the `<validation>` tag to the entity you wish to validate.
+
+```xml
+<entity name="User">
+	<db table="Users" />
+	<validation>
+		<required column="Username" />
+		<maxlength column="Username" value="25" />
+		<regex column="Username" value="^\w+$" />
+	</validation>
+</entity>
+```
+
+The generated file then combines the automatic rules, and the ones defined in the .dane file, and creates a BaseUserValidator like this:
+
+```c#
+public abstract class BaseUserValidator : Validator
+{
+	protected BaseUserValidator()
+	{
+		AddRule("Username", new RequiredValidationRule());
+		AddRule("Username", new MaxLengthValidationRule(25));
+		AddRule("Username", new RegexValidationRule(@"^\w+$"));
+		AddRule("Password", new RequiredValidationRule());
+		AddRule("Password", new MaxLengthValidationRule(32));
+		AddRule("LoginKey", new RequiredValidationRule());
+		AddRule("LoginKey", new MaxLengthValidationRule(32));
+	}
+}
+```
+
+If you wish to manually add validation rules in the code, this can be done like so:
+```c#
+public class UserValidator : BaseUserValidator
+{
+	public UserValidator() : base()
+	{
+		//TODO: Add extra/custom validation rules
+		AddRule("LoginKey", new MaxLengthValidationRule(20));
+	}
+}
+```
+
+This will mean our LoginKey now has a max length of 20 characters.
+
+
