@@ -226,6 +226,30 @@ IUserReadOnly user2 = UserService.Instance.LoadUserCached(42);
 UserService.Instance.FlushLoadUser(43);
 ```
 
-#### Test 2
+#### Create record
+To create a record, use the Create method on the Service, on my `UserService`, this method is called `CreateUser`
+This method uses a Action<UserItem> as the only parameter, this way you can set the properties you need to save, and then the create method calls this Action and thereafter saves the item to the database.
+
+```c#
+int userId = UserService.Instance.CreateUser(usr =>
+{
+	usr.Username = "Foo";
+	usr.Password = "Bar";
+	usr.AccessLvl = UserAccessLevel.User;
+	usr.LoginKey = Guid.NewGuid().ToString();
+	usr.ParentUserID = 43;
+});
+```
+
+If the creation of the user is a success, the CreateUser method returns the id of the row.
+Internally this method calls the [SaveUserItem](#save-item) method.
+
+When an item is saved, the values on the item is aotomatically validated by the [validation layer](#validators).
+
+#### Update record
+
+#### Save Item
+
+#### Delete record
 
 ### Validators
