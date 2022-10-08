@@ -72,6 +72,9 @@ Once the generator is done, it will end with a line with some stats about the ge
 The generator comes with a simple implementation of an auto-update. When the generator runs, it will check to see if a new version is available and show the above message whenever that is the case.
 It's then possible to download the .zip or .tar.gz file with the latest release.
 
-The download will but the compressed file in a Downloads folder in the directory where your console is running from.
+The download will put the compressed file in a Downloads folder in the directory where your console is running from.
+You'll then have to manually extract the archive and override the files for the generator when you wish to upgrade.
 
 The generator only stops the generation when it notifies you of a new version once a day, unless a new version is released on the same day as a notification about an previous version was shown. Likewise the validator only checks if it's been at least 30 minutes since the last check, to not slow down the generator more than we need to.
+
+In the future I hope to implement a complete auto-update feature where the new version is automatically extracted and the old files overridden.
