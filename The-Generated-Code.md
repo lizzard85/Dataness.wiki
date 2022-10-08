@@ -50,6 +50,7 @@ For the UserRepository, this means we can do this:
 UserRepository.OnUserCreated += UserRepository_OnUserCreated;
 UserRepository.OnUserUpdated += UserRepository_OnUserUpdated;
 UserRepository.OnUserDeleted += UserRepository_OnUserDeleted;
+```
 
 These events a listed for in our service classes, so these should only be used for implementing custom code in your services.
 
