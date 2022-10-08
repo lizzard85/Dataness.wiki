@@ -304,6 +304,55 @@ void UserService_OnUserDeleted(int id)
 }
 ```
 
+### Methods from .dane files
+
+The services also contains the methods added in the .dane file.
+
+For instance adding this to a .dane file:
+
+```xml
+<entity name="User">
+	<db table="Users" />
+	<methods>
+		<method name="GetAllUsers" returntype="list">
+			<cache timeout="60" type="sliding"/>
+			<query>
+				SELECT * FROM Users
+			</query>
+		</method>
+	</methods>
+</entity>
+```
+
+Will mean you have a method generated in the `BaseUserService`, including a cached version as the method has the `<cache>` tag added:
+```c#
+public TItemCollection GetAllUsers()
+{
+	var results = Repository.GetAllUsers();
+	if(results == null)
+	{
+		return new TItemCollection();
+	}
+	return Factory.CreateCollection(results);
+}
+
+public IReadOnlyCollection<TReadOnlyItem> GetAllUsersCached(bool flushCache = false)
+{
+	var cacheKey = new CacheKey("User", "GetAllUsers", new object[] {});
+	if (flushCache)
+	{
+		CacheWrapper.Instance.Flush(cacheKey);
+	}
+	return CacheWrapper.Instance.Get(cacheKey, () => GetAllUsers(), CacheExpirationType.Sliding, TimeSpan.FromSeconds(60)).AsReadOnly();
+}
+
+public void FlushGetAllUsers()
+{
+	var cacheKey = new CacheKey("User", "GetAllUsers", new object[] { } );
+	CacheWrapper.Instance.Flush(cacheKey);
+}
+```
+
 ## Validators
 
 Dataness automatically generates validation based on the database structure, for instance if a varchar has a max length of 45 characters, a max length validation is added to the validation rules for that entity.
