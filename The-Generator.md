@@ -63,7 +63,15 @@ When generating your code, the console provides some information about what the 
 Firstly you can see what version of the generator you're running.
 After this, you can see the list of .dane files the generator has found and parsed, and then the generator will show all the files it's generating, along with information about how each file was handled (Created, Overridden or Skipped)
 
-Once the generator is done, it will end with a line with some stats about the generation, this looks like this:
+Once the generator is done, it will end with a line with some stats about the generation, like this:
 > Done - Processed 3 templates, generating 95 files with a total of 4.314 lines if code, in 2.572 ms.
 
 # Auto update
+![dataness-autoupdate](https://user-images.githubusercontent.com/90036508/194731490-f452cf1f-a5b8-4989-a9e7-03ce7b959998.png)
+
+The generator comes with a simple implementation of an auto-update. When the generator runs, it will check to see if a new version is available and show the above message whenever that is the case.
+It's then possible to download the .zip or .tar.gz file with the latest release.
+
+The download will but the compressed file in a Downloads folder in the directory where your console is running from.
+
+The generator only stops the generation when it notifies you of a new version once a day, unless a new version is released on the same day as a notification about an previous version was shown. Likewise the validator only checks if it's been at least 30 minutes since the last check, to not slow down the generator more than we need to.
