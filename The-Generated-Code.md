@@ -171,6 +171,7 @@ public abstract class BaseUserItem : BaseItem, IUserReadOnly
 ```
 
 As you can see, the Item keeps a reference to a DbModel, this is used when updating or creating records.
+In the [Services](#services) section we'll go further into the use of Items.
 
 ### ItemCollections
 
