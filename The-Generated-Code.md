@@ -17,7 +17,7 @@ DbModels are used to transfer data to and from the database, and Repositories co
 
 ### DbModels
 
-The generated DbModels are used when transferring data between the DataAccess and BusinessLogic layer, therefore these objects are pretty simple, they contain a property for each DB column with get and set functionality, but most use of these are wrapped in the generated code, so you'll most likely now have to use these very much in your own code.
+The generated DbModels are used when transferring data between the DataAccess and BusinessLogic layer, therefore these objects are pretty simple, they contain a property for each DB column with get and set functionality, but most use of these are wrapped in the generated code, so you'll most likely not have to use these very much in your own code.
 
 ### Repositories
 
@@ -47,7 +47,130 @@ var results = Repository.GetAllUsers();
 
 ## BusinessLogic Classes
 
+The BusinessLogic layer contains most of the generated code, for instance the Services, Items and Factories.
+
 ### Items
+
+The Items are used to abstract the BusinessLogic layer from the DataAccess layer models.
+
+For our user this means we end up with an item that looks like this:
+```c#
+public abstract class BaseUserItem : BaseItem, IUserReadOnly
+{
+	internal protected BaseUserDbModel? _backingModel;
+	
+	internal void SetBackingModel(BaseUserDbModel backingModel)
+	{
+		_backingModel = backingModel;
+	}
+	
+	internal BaseUserDbModel? GetBackingModel()
+	{
+		return _backingModel;
+	}
+	
+	public int ID
+	{
+		get
+		{
+			return _backingModel?.ID ?? default;
+		}
+	}
+	public DateTime CreatedAt
+	{
+		get
+		{
+			return _backingModel?.CreatedAt ?? default;
+		}
+		set
+		{
+			if (_backingModel != null)
+			{
+				_backingModel.CreatedAt = value;
+			}
+		}
+	}
+	public string Username
+	{
+		get
+		{
+			return _backingModel?.Username ?? default;
+		}
+		set
+		{
+			if (_backingModel != null)
+			{
+				_backingModel.Username = value;
+			}
+		}
+	}
+	public string Password
+	{
+		get
+		{
+			return _backingModel?.Password ?? default;
+		}
+		set
+		{
+			if (_backingModel != null)
+			{
+				_backingModel.Password = value;
+			}
+		}
+	}
+	public string LoginKey
+	{
+		get
+		{
+			return _backingModel?.LoginKey ?? default;
+		}
+		set
+		{
+			if (_backingModel != null)
+			{
+				_backingModel.LoginKey = value;
+			}
+		}
+	}
+	public int? ParentUserID
+	{
+		get
+		{
+			return _backingModel?.ParentUserID ?? default;
+		}
+		set
+		{
+			if (_backingModel != null)
+			{
+				_backingModel.ParentUserID = value;
+			}
+		}
+	}
+	public UserAccessLevel AccessLvl
+	{
+		get
+		{
+			return (UserAccessLevel)(_backingModel?.AccessLvl ?? default);
+		}
+		set
+		{
+			if (_backingModel != null)
+			{
+				_backingModel.AccessLvl = (int)value;
+			}
+		}
+	}
+	
+	public bool IsLoaded
+	{
+		get {
+			return _backingModel?.IsLoaded ?? false;
+		}
+	}
+}
+```
+
+As you can see, the Item keeps a reference to a DbModel, this is used when updating or creating records.
 
 ### ItemCollections
 
