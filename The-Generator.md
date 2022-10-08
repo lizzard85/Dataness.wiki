@@ -61,7 +61,9 @@ generator.Generate();
 
 When generating your code, the console provides some information about what the generator is doing. 
 Firstly you can see what version of the generator you're running.
-After this, you can see the list of .dane files the generator has found.
-And lastly, the generator will show all the files it's generating, along with information about how each file was handled (Created, Overridden or Skipped)
+After this, you can see the list of .dane files the generator has found and parsed, and then the generator will show all the files it's generating, along with information about how each file was handled (Created, Overridden or Skipped)
+
+Once the generator is done, it will end with a line with some stats about the generation, this looks like this:
+> Done - Processed 3 templates, generating 95 files with a total of 4.314 lines if code, in 2.572 ms.
 
 # Auto update
