@@ -10,16 +10,16 @@ This means that for instance the BusinessLogic service classes will be generated
 
 And the same goes for most of the generated code.
 
-## DataAccess Classes
+# DataAccess Classes
 
 In the DataAccess layer, Dataness generates two entity types, DbModels and Repositories.
 DbModels are used to transfer data to and from the database, and Repositories contains the methods we use to interact with the database, based on the methods defined in the .dane files.
 
-### DbModels
+## DbModels
 
 The generated DbModels are used when transferring data between the DataAccess and BusinessLogic layer, therefore these objects are pretty simple, they contain a property for each DB column with get and set functionality, but most use of these are wrapped in the generated code, so you'll most likely not have to use these very much in your own code.
 
-### Repositories
+## Repositories
 
 The repositories contains the methods that interact with the database, these are meant to be used from the service layer. 
 In the Users.dane file, we have defined a few methods, in the BaseUserRepositories, these are generated like this:
@@ -45,11 +45,11 @@ Now to use one of these methods from our UserService, one can simply do this:
 var results = Repository.GetAllUsers();
 ```
 
-## BusinessLogic Classes
+# BusinessLogic Classes
 
 The BusinessLogic layer contains most of the generated code, for instance the Services, Items and Factories.
 
-### Items
+## Items
 
 The Items are used to abstract the BusinessLogic layer from the DataAccess layer models.
 
@@ -174,7 +174,7 @@ As you can see, the Item keeps a reference to a DbModel, this is used when updat
 
 In the [Services](#services) section we'll go further into the use of Items.
 
-### ItemCollections
+## ItemCollections
 
 All methods that returns a range of records, for instance users, returns these as an ItemCollection.
 This means that you can easily add methods specifically for use, on for instance a UserItemCollection, as this example shows
@@ -199,17 +199,17 @@ public class UserItemCollection : BaseUserItemCollection<UserItem, IExtendedUser
 The above example allows me to easily filter the users in a collection, and reusing the functionality.
 At the top of the hierarchy, the BaseItemCollection extends List<T>, where T is the Item used in the collection.
 
-### Factories
+## Factories
 
 Factories are used to convert DbModels to Items.
 The Factory has a `CreateItem` method, which is used for this. Like with the DbModels, this is mostly used internally by the Service layer.
 
-### Services
+## Services
 
 The Service layer is where all interaction with the generated code starts from your own code.
 The services has a lot of build-in functionality to make CRUD operations easy, on top of the methods generated based on the .dane file. Using the CRUD operations requires a primary key to be set on the table.
 
-#### Loading a record
+### Loading a record
 
 To load a record from our user table, all we need to do is this:
 
@@ -224,7 +224,7 @@ IUserReadOnly user2 = UserService.Instance.LoadUserCached(42);
 UserService.Instance.FlushLoadUser(43);
 ```
 
-#### Create record
+### Create record
 To create a record, use the Create method on the Service, on my `UserService`, this method is called `CreateUser`
 This method uses a Action<UserItem> as the only parameter, this way you can set the properties you need to save, and then the create method calls this Action and thereafter saves the item to the database.
 
@@ -244,7 +244,7 @@ Internally this method calls the [SaveUserItem](#save-item) method.
 
 When an item is created, the values on the item is automatically validated by the [validation layer](#validators).
 
-#### Update record
+### Update record
 
 Updating an item works pretty much the same way as creating a new item, only difference is that the primary key is also required to ensure the correct row is updated.
 
@@ -257,7 +257,7 @@ UserService.Instance.UpdateUser(42, usr =>
 ```
 Like with the Create method, this also internally uses [SaveUserItem](#save-item) to save the data to the database. Which means that the updated values are automatically validated before saving.
 
-#### Save Item
+### Save Item
 
 This methods handles the saving and [validation](#validators) of records.
 It can be used when an item has already been loaded, and changes made via the properties on the item, like so:
@@ -271,7 +271,7 @@ if (user != null)
 }
 ```
 
-#### Delete record
+### Delete record
 
 Deleting a record requires only the primary key of the row, like this:
 
@@ -329,5 +329,3 @@ public class UserValidator : BaseUserValidator
 ```
 
 This will mean our LoginKey now has a max length of 20 characters.
-
-
