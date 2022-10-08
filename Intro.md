@@ -145,47 +145,7 @@ Any other projects that need access to data, should add a reference to the Busin
 
 ### 5. Using the generated code
 
-#### Get Service instance
-```C#
-var service = UserService.Instance;
-```
-
-#### Create User
-```C#
-var user = service.CreateUser("TestUser", "abc123", "logkey123");
-user.AutoLoginToken = "Auto123";
-int userId = service.SaveUser(user);
-```
-#### Load User
-```C#
-var newUser = service.LoadUser(userId);
-```
-
-#### Update user
-```C#
-newUser.Username = $"{newUser.Username} {userId}";
-service.SaveUser(newUser);
-```
-
-#### Use methods Generated from .dane file
-```C#
-var allUsers = service.GetAllUsers();
-foreach (var usr in allUsers)
-{
-	Console.WriteLine(usr.Username);
-}
-
-var roleUsers = service.GetUsersByAccessLevel(2);
-foreach (var usr in roleUsers)
-{
-	Console.WriteLine("Admin: " + usr.Username);
-}
-```
-
-#### Delete user
-```C#
-service.DeleteUser(5);
-```
+For a complete reference of the generated code, and how to use it, have a look at the [Generated Code Wiki](./The-Generated-Code).
 
 ### 6. Generated Structure
 The code generates 6 different entities:
