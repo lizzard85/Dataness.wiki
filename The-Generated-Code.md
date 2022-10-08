@@ -63,6 +63,9 @@ UserRepository.OnUserDeleted += UserRepository_OnUserDeleted;
 
 The services subscribe to these events to trigger their events, so the events in the repositories should only be used for implementing custom code in your service classes.
 
+## DBFactory
+This class is only generated once, it's used to to provide the connectionstring for the DataAccess code. By default it uses the `ConfigurationManager` to get the connectionstring from the Web/App.Config file, but you can change it, if you want to obtain the connectionstring from somewhere else. The method is called with the connection that was set in the .dane files, or "db" if no connection was specified in the template.
+
 # BusinessLogic Classes
 
 The BusinessLogic layer contains most of the generated code, for instance the Services, Items and Factories.
