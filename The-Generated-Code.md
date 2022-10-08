@@ -40,10 +40,18 @@ public TModel? GetByUsername(string username)
 }
 ```
 
-Now to use one of these methods from our UserService, one can simply do this:
+Now these methods can be used from our [UserService](#services).
+
+### Static Events
+All repositories have several static events, these allow the services to listen for changes to the models.
+For the UserRepository, this means we can do this:
+
 ```c#
-var results = Repository.GetAllUsers();
-```
+UserRepository.OnUserCreated += UserRepository_OnUserCreated;
+UserRepository.OnUserUpdated += UserRepository_OnUserUpdated;
+UserRepository.OnUserDeleted += UserRepository_OnUserDeleted;
+
+These events a listed for in our service classes, so these should only be used for implementing custom code in your services.
 
 # BusinessLogic Classes
 
