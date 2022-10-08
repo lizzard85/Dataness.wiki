@@ -242,6 +242,8 @@ IUserReadOnly user2 = UserService.Instance.LoadUserCached(42);
 UserService.Instance.FlushLoadUser(43);
 ```
 
+For more info on the read-only interfaces used for cached objects, have a look [here](./Read-only-Interfaces).
+
 ### Create record
 To create a record, use the Create method on the Service, on my `UserService`, this method is called `CreateUser`
 This method uses a Action<UserItem> as the only parameter, this way you can set the properties you need to save, and then the create method calls this Action and thereafter saves the item to the database.
