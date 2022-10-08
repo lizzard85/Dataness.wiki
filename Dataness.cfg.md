@@ -25,7 +25,10 @@ The **\<settings\>** tag is used to alter the way the generator builds the code.
 
 ## itemcollectionextensions
 This setting is used to control whether or not the generator creates the extension methods for the ItemCollections, to disable this, set generate to `false`. The default value is `true`.
+
 For more info, have a look [here](./The-Generated-Code#itemcollectionextensions)
 
 ## automaticvalidationrules
 This setting is used to control whether or not the generator creates automatic validation rules based in the database structure, to disable this, set generate to `false`. The default value is `true`.
+
+For more info, have a look [here](./The-Generated-Code#validators)
