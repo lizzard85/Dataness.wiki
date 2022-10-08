@@ -10,6 +10,15 @@ This means that for instance the BusinessLogic service classes will be generated
 
 And the same goes for most of the generated code. The important thing to remember is that anything that's named Base**Something** is a generated file, and these should not be altered, as any changes will be lost upon the next generation of code. In the example above with the Users table, any code you want to add, should be done in UserService, UserRepository, UserFactory, UserItem, UserItemCollection and so on.
 
+In case of doubt, look at the top of the file, all files that are overridden, will have a comment like this at the top of the file:
+```c#
+/*
+This file is auto generated.
+Any changes will be overridden.
+Generated at 07/10/2022 21.33.19 by HOSTNAME\Username
+*/
+```
+
 This guide will firstly go though the generated code, to give an understanding of what's being generated, and thereafter show the steps needed to make the generated code run.
 
 # DataAccess Classes
@@ -437,4 +446,21 @@ catch (ValidationException ex)
 }
 ```
 
+## Additional Classes
+
+### ItemCollectionExtensions
+
+### Caching implementation
+
+#### CacheWrapper
+
+#### ICache interface
+
+#### CacheImplementation
+
+#### CacheKey
+
+#### CacheKeyStorage
+
+#### 
 
