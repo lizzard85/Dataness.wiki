@@ -1,6 +1,4 @@
-# Dataness Generated Code
-
-## Intro
+# Intro
 
 When generating code with Dataness, all entity types are generated in three layers. BaseX, BaseEntityX and EntityX. This is done to separate the generated code from your own additions to the generated code, and to allow for common code to be reused between the different entities.
 In this guide I'll be using a simple users table to generate the code.
