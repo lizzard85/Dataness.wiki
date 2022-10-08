@@ -457,7 +457,7 @@ List<UserItem> items = new List<UserItem>();
 UserItemCollection userItems = items.ToCollection();
 ```
 
-The generation of these extension methods can be disabled in the config file, for more info have a look in the [Dataness.cfg wiki](./wiki/Dataness.cfg)
+The generation of these extension methods can be disabled in the config file, for more info have a look in the [Dataness.cfg wiki](./Dataness.cfg)
 
 ### Caching implementation
 
