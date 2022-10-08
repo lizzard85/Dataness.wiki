@@ -171,9 +171,33 @@ public abstract class BaseUserItem : BaseItem, IUserReadOnly
 ```
 
 As you can see, the Item keeps a reference to a DbModel, this is used when updating or creating records.
+
 In the [Services](#services) section we'll go further into the use of Items.
 
 ### ItemCollections
+
+All methods that returns a range of records, for instance users, returns these as an ItemCollection.
+This means that you can easily add methods specifically for use on for instance a UserItemCollection as this example shows
+
+```c#
+public class UserItemCollection : BaseUserItemCollection<UserItem, IExtendedUserReadOnly>
+{
+	public UserItemCollection WhereIsAdmin()
+	{
+		return WhereHasRole(UserAccessLevel.Admin);
+	}
+
+	public UserItemCollection WhereHasRole(UserAccessLevel level)
+	{
+		var users = new UserItemCollection();
+		users.AddRange(this.Where(a => a.AccessLvl == level));
+		return users;
+	}
+}
+```
+
+The above example allows me to easily filter the users in a collection, and reusing the functionality.
+At the top of the hierarchy, the BaseItemCollection extends List<T>, where T is the Item used in the collection.
 
 ### Factories
 
