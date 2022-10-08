@@ -353,6 +353,12 @@ public void FlushGetAllUsers()
 }
 ```
 
+The method can then be used like this:
+
+```c#
+UserItemCollection users = UserService.Instance.GetAllUsers();
+```
+
 ## Validators
 
 Dataness automatically generates validation based on the database structure, for instance if a varchar has a max length of 45 characters, a max length validation is added to the validation rules for that entity.
