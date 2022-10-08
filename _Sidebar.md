@@ -1,5 +1,7 @@
 **[Intro](./)**
 
+**[Setting up the Generator](./The-Generator)**
+
 **[Dataness Config](./Dataness.cfg)**
 
 **[Dataness Templates](./.dane-Templates)**
