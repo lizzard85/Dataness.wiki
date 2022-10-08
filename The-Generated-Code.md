@@ -1,7 +1,7 @@
 # Intro
 
 When generating code with Dataness, all entity types are generated in three layers. BaseX, BaseEntityX and EntityX. This is done to separate the generated code from your own additions to the generated code, and to allow for common code to be reused between the different entities.
-In this guide I'll be using a simple users table to generate the code.
+In this guide I'll be using a simple users table as basis for the generated c# code.
 
 This means that for instance the BusinessLogic service classes will be generated like this:
  - **BaseService**, this is the base class of all services
@@ -18,8 +18,6 @@ Any changes will be overridden.
 Generated at 07/10/2022 21.33.19 by HOSTNAME\Username
 */
 ```
-
-This guide will firstly go though the generated code, to give an understanding of what's being generated, and thereafter show the steps needed to make the generated code run.
 
 # DataAccess Classes
 
