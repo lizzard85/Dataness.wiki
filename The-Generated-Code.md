@@ -279,7 +279,32 @@ Deleting a record requires only the primary key of the row, like this:
 UserService.Instance.DeleteUser(42);
 ```
 
-### Validators
+### Static Events
+All services have several static events, these allow your code to listen for changes to data.
+For the UserService, this means we can do this:
+
+```c#
+UserService.OnUserCreated += UserService_OnUserCreated;
+UserService.OnUserUpdated += UserService_OnUserUpdated;
+UserService.OnUserDeleted += UserService_OnUserDeleted;
+
+void UserService_OnUserCreated(int id)
+{
+	Console.WriteLine("Created with ID: " + id);
+}
+
+void UserService_OnUserUpdated(int id)
+{
+	Console.WriteLine("Updated with ID: " + id);
+}
+
+void UserService_OnUserDeleted(int id)
+{
+	Console.WriteLine("Deleted with ID: " + id);
+}
+```
+
+## Validators
 
 Dataness automatically generates validation based on the database structure, for instance if a varchar has a max length of 45 characters, a max length validation is added to the validation rules for that entity.
 
