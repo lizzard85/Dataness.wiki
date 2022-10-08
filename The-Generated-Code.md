@@ -21,7 +21,8 @@ The generated DbModels are used when transferring data between the DataAccess an
 
 ### Repositories
 
-The repositories contains the methods that interact with the database, in the Users.dane file, we have defined a few methods, in the BaseUserRepositories, these are generated like this:
+The repositories contains the methods that interact with the database, these are meant to be used from the service layer. 
+In the Users.dane file, we have defined a few methods, in the BaseUserRepositories, these are generated like this:
 ```c#
 public IList<TModel> GetAllUsers()
 {
@@ -38,6 +39,12 @@ public TModel? GetByUsername(string username)
 	}, CreateModelFromDb, "readonly").FirstOrDefault();
 }
 ```
+
+Now to use one of these methods from our UserService, one can simply do this:
+```c#
+var results = Repository.GetAllUsers();
+```
+
 ## BusinessLogic Classes
 
 ### Items
