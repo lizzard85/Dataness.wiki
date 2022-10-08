@@ -386,6 +386,8 @@ UserItemCollection users = UserService.Instance.GetAllUsers();
 
 Dataness automatically generates validation based on the database structure, for instance if a varchar has a max length of 45 characters, a max length validation is added to the validation rules for that entity.
 
+The auto generation of validation rules can be disabled in the [Dataness.cfg](./Dataness.cfg#automaticvalidationrules) if needed.
+
 Furthermore you can add rules in the .dane file, or in the Validator class for the entity.
 
 To add validation rules in the .dane file, add the `<validation>` tag to the entity you wish to validate.
