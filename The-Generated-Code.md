@@ -275,4 +275,10 @@ if (user != null)
 
 #### Delete record
 
+Deleting a record requires only the primary key of the row, like this:
+
+```c#
+UserService.Instance.DeleteUser(42);
+```
+
 ### Validators
