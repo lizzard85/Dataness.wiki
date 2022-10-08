@@ -209,8 +209,22 @@ The Factory has a `CreateItem` method, which is used for this. Like with the DbM
 ### Services
 
 The Service layer is where all interaction with the generated code starts from your own code.
+The services has a lot of build-in functionality to make CRUD operations easy, on top of the methods generated based on the .dane file. Using the CRUD operations requires a primary key to be set on the table.
 
-#### Test
+#### Loading a record
+
+To load a record from our user table, all we need to do is this:
+
+```c#
+// Load user with id 42
+UserItem user = UserService.Instance.LoadUser(42);
+
+// Load user with id 43, but use cache, so return a read-only interface
+IUserReadOnly user2 = UserService.Instance.LoadUserCached(42); 
+
+//Clear user from cache:
+UserService.Instance.FlushLoadUser(43);
+```
 
 #### Test 2
 
