@@ -244,11 +244,34 @@ int userId = UserService.Instance.CreateUser(usr =>
 If the creation of the user is a success, the CreateUser method returns the id of the row.
 Internally this method calls the [SaveUserItem](#save-item) method.
 
-When an item is saved, the values on the item is aotomatically validated by the [validation layer](#validators).
+When an item is created, the values on the item is automatically validated by the [validation layer](#validators).
 
 #### Update record
 
+Updating an item works pretty much the same way as creating a new item, only difference is that the primary key is also required to ensure the correct row is updated.
+
+```c#
+UserService.Instance.UpdateUser(42, usr =>
+{
+	usr.Password = "MyNewPassword";
+	usr.LoginKey = Guid.NewGuid().ToString();
+});
+```
+Like with the Create method, this also internally uses [SaveUserItem](#save-item) to save the data to the database. Which means that the updated values are automatically validated before saving.
+
 #### Save Item
+
+This methods handles the saving and [validation](#validators) of records.
+It can be used when an item has already been loaded, and changes made via the properties on the item, like so:
+
+```c#
+var user = UserService.Instance.LoadUser(42);
+if (user != null)
+{
+	user.Password = "MyNewPassWord1234";
+	UserService.Instance.SaveUserItem(user);
+}
+```
 
 #### Delete record
 
