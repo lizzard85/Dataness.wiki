@@ -35,62 +35,7 @@ Add the following references to your BusinessLogic project:
 
 ### 1. Setting up the generator
 
-First step in using Dataness is to create a console app to use for generating your code.
-
-Add a reference to these libraries:
-- DMS.Dataness.dll 
-- DMS.Dataness.Writers.dll
-- DMS.Dataness.Templates.dll
-- DMS.Dataness.Readers.Database.dll
-- DMS.Templating
-
-To Generate C# code, add a reference to these libraries:
-- DMS.Dataness.Templates.CSharp.dll
-- DMS.Dataness.Writers.CSharp.dll
-
-For MsSql Support, add a reference to
-- DMS.Dataness.Readers.Database.MsSql.dll
-
-For MySql Support, add a reference to
-- DMS.Dataness.Readers.Database.MySql.dll
-
-Also install these packages from Nuget:
-
-- [PluralizeService.Core](https://www.nuget.org/packages/PluralizeService.Core/1.2.21147.2)
-- [MySql.Data](https://www.nuget.org/packages/MySql.Data/8.0.29) (If you're using MySql)
-- [System.Data.SqlClient](https://www.nuget.org/packages/System.Data.SqlClient/4.8.3) (If you're using MsSql)
-
-Dataness uses the project files from the DataAccess and BusinessLogic projects, so start by mapping paths for those.
-```C#
-string daPath = @"C:\Path\To\YourProject.DataAccess.csproj";
-string blPath = @"C:\Path\To\YourProject.BusinessLogic.csproj";
-```
-
-Dataness will also need the path to where the .dane files are stored. More on .dane files later.
-```C#
-string danePath = @"C:\Path\To\YourProject\DaneTemplates";
-```
-In order to tell the generator that we'll be generating C# we need to create a CSharpTemplateProvider and a CSharpWriter as shown below.
-```C#
-CSharpTemplateProvider prov = new CSharpTemplateProvider();
-var writer = new CSharpWriter(daPath, blPath, prov);
-```
-Also create the SchemaReader you wish to use
-```C#
-var sqlReader = new MySqlDbSchemaReader();
-```
-Now create the generator based on those instances, the C# Writer comes with most of the required providers, but you can exchange them if you need to, but for now just use this.
-```C#
-DatanessGenerator generator = new DatanessGenerator(writer, sqlReader, writer.Generator, writer, prov);
-```
-Now you can tell the generator to parse the .dane files, you can call .Parse multiple times if you need to parse files in different locations. (Note however this feature is experimental and might cause issues if you parse more than one folder at the moment.)
-```C#
-generator.Parse(xmlPath);
-```
-Last but not least, call .Generate() and the generator will now create the code for you.
-```C#
-generator.Generate();
-```
+To learn about setting up the generator, visit this page: [Setting up the Generator](./The-Generator).
 
 ### 2. Create a config file
 First off we need to create a config file for Dataness.
