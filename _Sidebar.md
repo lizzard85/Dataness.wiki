@@ -1,7 +1,7 @@
 **[Intro](./)**
 
 **[Setting up the Generator](./The-Generator)**
- - [Auto-update](./The-Generator)
+ - [Auto-update](./The-Generator#auto-update)
 
 **[Dataness Config](./Dataness.cfg)**
 
