@@ -14,7 +14,7 @@
     - [Methods](./.dane-Templates#methods)
 
 **[The Generated Code](./The-Generated-Code)**  
-    - [BusinessLogic Classes](./The-Generated-Code#dataaccess-classes)  
-    - [DataAccess Classes](./The-Generated-Code#businesslogic-classes)  
+    - [DataAccess Classes](./The-Generated-Code#dataaccess-classes)  
+    - [BusinessLogic Classes](./The-Generated-Code#businesslogic-classes)  
 
 **[Read-only Interfaces](./Read-only-Interfaces)**
